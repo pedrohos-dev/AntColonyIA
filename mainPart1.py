@@ -1,6 +1,6 @@
 import pandas as pd
 from aco_logic import ACO_TSP
-from visualization_utils import plot_evolution, update_video_frame, save_video, plot_best_route
+from visualization_utils_parte1 import plot_evolution, update_video_frame, save_video, plot_best_route
 import matplotlib.pyplot as plt
 import numpy as np
 
