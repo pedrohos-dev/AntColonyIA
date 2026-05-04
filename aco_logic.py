@@ -17,7 +17,11 @@ class ACO_TSP:
         tau = self.pheromone[current_node, unvisited] ** self.alpha
         eta = self.eta[current_node, unvisited] ** self.beta
         probs = tau * eta
-        return probs / probs.sum()
+        prob_sum = probs.sum()
+        # Se a soma for 0 (evaporação completa), usar distribuição uniforme
+        if prob_sum == 0:
+            return np.ones(len(unvisited)) / len(unvisited)
+        return probs / prob_sum
 
     def run_iteration(self):
         all_routes = []
